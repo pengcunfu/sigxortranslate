@@ -62,9 +62,7 @@ jobs:
 
       - name: 校验版本号一致（VERSION / csproj / CHANGELOG）
         shell: pwsh
-        run: |
-          ./scripts/verify-version.ps1
-          if ($LASTEXITCODE -ne 0) { throw "version verification failed" }
+        run: ./scripts/verify-version.ps1
 
       - name: 运行单元测试
         shell: pwsh

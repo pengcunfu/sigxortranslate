@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.1] - 2026-12-28
+
+### Changed
+
+- 修复 GitHub Actions 发布流水线中版本校验步骤因 PowerShell 残留 LASTEXITCODE 导致的误判
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
