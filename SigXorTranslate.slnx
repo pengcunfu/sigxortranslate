@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SigXorTranslate/SigXorTranslate.csproj" />
+  <Project Path="SigXorTranslate.Tests/SigXorTranslate.Tests.csproj" />
+</Solution>
