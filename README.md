@@ -43,7 +43,7 @@ make clean        # 清理构建产物
 
 - 版本号三处一致：`VERSION`、`SigXorTranslate/SigXorTranslate.csproj`、`CHANGELOG.md`，由 `make verify` 校验。
 - 发版：`make bump-version`（或 `BUMP_ARGS="-Part minor"`）→ 提交 → `make release` 打 `v<版本>` 标签并推送。
-- `.github/workflows/release.yml` 在 tag 推送后跑测试、发布单文件 exe，并把 `SigXorTranslate-<版本>-win-x64.exe`、`.sha256`、`latest.json` 上传到 GitHub Release。
+- `.github/workflows/release.yml` 在 tag 推送后跑测试、发布单文件 exe，并用 NSIS 构建安装包，把 `SigXorTranslate-<版本>-win-x64.exe`、`SigXorTranslate-<版本>-win-x64-setup.exe`、各自的 `.sha256` 以及 `latest.json` 上传到 GitHub Release。
 - 客户端更新源：`https://github.com/pengcunfu/sigxortranslate/releases/latest/download/latest.json`（静态地址，不调用 GitHub API）；本地联调可用环境变量 `SIGXORTRANSLATE_UPDATE_MANIFEST` 覆盖清单地址。
 
 ## 系统要求

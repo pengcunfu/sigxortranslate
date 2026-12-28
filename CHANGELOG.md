@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.2] - 2026-12-28
+
+### Changed
+
+- GitHub Actions 发布流水线接入 NSIS 安装包构建，Release 同时上传 win-x64-setup.exe 安装包及 SHA256
+
 ## [0.2.1] - 2026-12-28
 
 ### Changed
