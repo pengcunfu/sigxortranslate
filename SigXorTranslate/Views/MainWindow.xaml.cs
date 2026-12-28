@@ -208,7 +208,7 @@ public partial class MainWindow : Window
             item.FontWeight = active ? FontWeights.SemiBold : FontWeights.Normal;
         }
 
-        Title = $"SigXorTranslate · {site.Name}";
+        Title = $"燧岚翻译 · {site.Name}";
     }
 
     private WebTranslateSite CurrentSite() =>

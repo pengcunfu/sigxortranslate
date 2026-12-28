@@ -21,7 +21,7 @@ public partial class SettingsWindow : Window
         MinimizeToTrayBox.IsChecked = current.MinimizeToTray;
         AutoStartBox.IsChecked = current.AutoStartWithWindows;
         AutoCheckUpdatesBox.IsChecked = current.AutoCheckUpdates;
-        VersionText.Text = $"SigXorTranslate {VersionInfo.Version}";
+        VersionText.Text = $"燧岚翻译 {VersionInfo.Version}";
     }
 
     private void OnSaveClick(object sender, RoutedEventArgs e)

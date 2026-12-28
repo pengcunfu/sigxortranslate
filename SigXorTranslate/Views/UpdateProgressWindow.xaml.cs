@@ -17,7 +17,7 @@ public partial class UpdateProgressWindow : Window
 
     public void SetVersion(string version)
     {
-        TitleText.Text = $"正在下载 SigXorTranslate {version}…";
+        TitleText.Text = $"正在下载 燧岚翻译 {version}…";
     }
 
     public void Report(int percent)

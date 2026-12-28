@@ -34,7 +34,7 @@ Unicode true
   !error "SRCDIR must be defined (directory containing ${APP_ID}.exe and NOTICE)"
 !endif
 
-!define PRODUCT_NAME "SigXorTranslate"
+!define PRODUCT_NAME "燧岚翻译"
 !define PRODUCT_PUBLISHER "燧岚"
 !define PRODUCT_URL "https://github.com/pengcunfu/sigxortranslate"
 !define APP_KEY "Software\${APP_ID}"
@@ -195,6 +195,12 @@ Section "主程序 (Required)" SecMain
   CreateDirectory "$SMPROGRAMS\${PRODUCT_NAME}"
   CreateShortcut "$SMPROGRAMS\${PRODUCT_NAME}\${PRODUCT_NAME}.lnk" "$INSTDIR\${APP_ID}.exe"
   CreateShortcut "$SMPROGRAMS\${PRODUCT_NAME}\卸载 ${PRODUCT_NAME}.lnk" "$INSTDIR\uninstall.exe"
+
+  ; 清理旧版本按程序名创建的快捷方式，避免升级后开始菜单残留两个入口
+  Delete "$SMPROGRAMS\SigXorTranslate\SigXorTranslate.lnk"
+  Delete "$SMPROGRAMS\SigXorTranslate\卸载 SigXorTranslate.lnk"
+  RMDir "$SMPROGRAMS\SigXorTranslate"
+  Delete "$DESKTOP\SigXorTranslate.lnk"
 SectionEnd
 
 Section "桌面快捷方式" SecDesktop

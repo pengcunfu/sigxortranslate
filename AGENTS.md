@@ -31,7 +31,7 @@ make clean         # 清理构建产物
 2. **`Makefile` 保持纯 ASCII**：`LC_ALL=C grep -c '[^ -~\t]' Makefile` 必须为 `0`，中文写进脚本或文档。
 3. **版本号三处同改**：`VERSION`、`SigXorTranslate/SigXorTranslate.csproj`（`Version` / `AssemblyVersion` / `FileVersion` / `InformationalVersion`）、`CHANGELOG.md`；改完跑 `make verify`。
 4. **数据目录**：用户数据在 `文档\FNSoftware\SigXorTranslate\`（`settings.json`、`WebView2\`、`crash.log`）；不要写到 `%LOCALAPPDATA%`。`文档\FNSoftware\DevEnv\` 只在首次启动时只读导入翻译设置。
-5. **品牌**：产品 / 程序集 / 进程 / 产物名为 `SigXorTranslate`；命名空间根 `SigXorTranslate`。
+5. **品牌**：产品 / 程序集 / 进程 / 产物名为 `SigXorTranslate`；命名空间根 `SigXorTranslate`。界面显示名（窗口标题、托盘气泡、关于/设置里的产品名、安装包与开始菜单快捷方式）为 `燧岚翻译`。
 6. **界面结构**：主窗口（`Views/MainWindow`）是翻译站图标排 + WebView2；设置是 `Views/SettingsWindow` 模态对话框；托盘使用 WinForms `NotifyIcon`，工程同时开启 `UseWPF` 与 `UseWindowsForms`，WinForms 的隐式 using 已移除，需要时显式写 `using Forms = System.Windows.Forms;`。
 7. **WPF 细则**：颜色只使用 `App.xaml` 里的资源画刷 key；窗口 `Icon="/Resources/icon.ico"`；页面级 XAML 异常是静默的，排查看 `文档\FNSoftware\SigXorTranslate\crash.log`。
 8. **服务层逻辑改动配测试**：格式化断言锁 `InvariantCulture`；一个被测类型一个文件。

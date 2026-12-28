@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.3] - 2026-12-28
+
+### Changed
+
+- 界面显示名与安装包快捷方式改为「燧岚翻译」，装配名与进程名仍为 SigXorTranslate；升级时清理旧版开始菜单快捷方式
+
 ## [0.2.2] - 2026-12-28
 
 ### Changed

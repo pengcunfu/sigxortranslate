@@ -74,7 +74,7 @@ public partial class App : Application
         HotkeyCaptureState.Changed += OnHotkeyCaptureChanged;
         EnsureHotkeyHost();
 
-        _tray = new TrayIconHost("SigXorTranslate", LoadTrayIcon());
+        _tray = new TrayIconHost("燧岚翻译", LoadTrayIcon());
         _tray.MainWindowRequested += () => Dispatcher.InvokeAsync(() => ShowMainWindow(fillClipboard: false));
         _tray.TranslateClipboardRequested += () => Dispatcher.InvokeAsync(() => ShowMainWindow(fillClipboard: true));
         _tray.SettingsRequested += () => Dispatcher.InvokeAsync(ShowSettings);
@@ -273,9 +273,9 @@ public partial class App : Application
     private void ShowBalloon(string message, Forms.ToolTipIcon icon = Forms.ToolTipIcon.Info)
     {
         if (Dispatcher.CheckAccess())
-            _tray?.ShowBalloon("SigXorTranslate", message, icon);
+            _tray?.ShowBalloon("燧岚翻译", message, icon);
         else
-            Dispatcher.BeginInvoke(new Action(() => _tray?.ShowBalloon("SigXorTranslate", message, icon)));
+            Dispatcher.BeginInvoke(new Action(() => _tray?.ShowBalloon("燧岚翻译", message, icon)));
     }
 
     private void ExitApp()

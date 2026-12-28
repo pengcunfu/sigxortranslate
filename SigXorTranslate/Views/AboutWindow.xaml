@@ -13,7 +13,7 @@
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <Image Source="/Resources/icon.ico" Width="36" Height="36" />
             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                <TextBlock Text="SigXorTranslate" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock Text="燧岚翻译" FontSize="18" FontWeight="SemiBold" />
                 <TextBlock x:Name="VersionText" Style="{StaticResource PageHintStyle}" Margin="0,2,0,0" />
             </StackPanel>
         </StackPanel>
