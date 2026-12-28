@@ -27,6 +27,15 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // 更新助手模式：旧 exe 作为第二个进程运行（不建窗口、不抢单实例锁），
+        // 等待主进程退出后替换 exe 并看门狗校验。
+        if (e.Args.Length > 0 && string.Equals(e.Args[0], "--updater", StringComparison.OrdinalIgnoreCase))
+        {
+            int code = Updater.Run(e.Args.Skip(1).ToArray());
+            Environment.Exit(code);
+            return;
+        }
+
         base.OnStartup(e);
 
         DispatcherUnhandledException += (_, args) =>
@@ -48,6 +57,11 @@ public partial class App : Application
             return;
         }
 
+        // 启动成功（单实例锁已拿到）立刻写就绪标记：更新器看门狗据此判定新版本可用，
+        // 放在 WebView2 初始化等耗时步骤之前，避免被误判启动超时而回滚。
+        Updater.MarkReady();
+        StartupHooks.ParseArgs(e.Args);
+
         AppPaths.EnsureCreated();
         _settings = new SettingsService();
         SettingsService.Normalize(_settings.Current);
@@ -64,16 +78,80 @@ public partial class App : Application
         _tray.MainWindowRequested += () => Dispatcher.InvokeAsync(() => ShowMainWindow(fillClipboard: false));
         _tray.TranslateClipboardRequested += () => Dispatcher.InvokeAsync(() => ShowMainWindow(fillClipboard: true));
         _tray.SettingsRequested += () => Dispatcher.InvokeAsync(ShowSettings);
+        _tray.CheckUpdateRequested += () => Dispatcher.InvokeAsync(() => _ = CheckUpdatesManuallyAsync());
         _tray.ExitRequested += () => Dispatcher.InvokeAsync(ExitApp);
 
         SingleInstance.StartActivateListener(Dispatcher, () => ShowMainWindow(fillClipboard: false));
         ApplyHotkey(notify: true);
+        NotifyStartupHooks();
 
         bool silent = e.Args.Any(a =>
             string.Equals(a, AutostartHelper.SilentArgument, StringComparison.OrdinalIgnoreCase));
         if (!silent)
             ShowMainWindow(fillClipboard: false);
+
+        ScheduleAutoUpdateCheck();
     }
+
+    #region 更新
+
+    /// <summary>启动后延迟数秒静默检查更新；已最新或失败不打扰用户，有新版本时确认是否下载。</summary>
+    private void ScheduleAutoUpdateCheck()
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+        timer.Tick += async (_, _) =>
+        {
+            timer.Stop();
+            if (_exiting || _settings is null || !_settings.Current.AutoCheckUpdates)
+                return;
+            try
+            {
+                Window? owner = _mainWindow is { IsVisible: true } ? _mainWindow : null;
+                await UpdateService.CheckAndApplyAsync(silent: true, owner);
+            }
+            catch (Exception ex)
+            {
+                CrashLog.Write(ex, "AutoUpdate");
+            }
+        };
+        timer.Start();
+    }
+
+    private async Task CheckUpdatesManuallyAsync()
+    {
+        if (_exiting)
+            return;
+        Window? owner = _mainWindow is { IsVisible: true } ? _mainWindow : null;
+        await UpdateService.CheckAndApplyAsync(silent: false, owner);
+    }
+
+    /// <summary>更新器重启后携带的参数：提示已更新 / 已回滚。</summary>
+    private void NotifyStartupHooks()
+    {
+        if (StartupHooks.UpdatedTo is { Length: > 0 } updatedTo)
+        {
+            ShowBalloon($"已更新到版本 {updatedTo}。");
+        }
+        else if (StartupHooks.RolledBackFrom is { Length: > 0 } from)
+        {
+            string to = StartupHooks.RolledBackTo is { Length: > 0 } t ? t : "上一版本";
+            ShowBalloon($"新版本 {from} 启动失败，已自动回滚到 {to}。", Forms.ToolTipIcon.Warning);
+        }
+    }
+
+    /// <summary>由更新器请求主进程干净退出（托盘、热键、WebView2 全部释放）。</summary>
+    public static void RequestExit()
+    {
+        if (Current is App app)
+        {
+            if (app.Dispatcher.CheckAccess())
+                app.ExitApp();
+            else
+                app.Dispatcher.Invoke(app.ExitApp);
+        }
+    }
+
+    #endregion
 
     #region 全局热键
 

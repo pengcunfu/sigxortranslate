@@ -174,6 +174,11 @@ public partial class MainWindow : Window
         about.ShowDialog();
     }
 
+    private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
+    {
+        await UpdateService.CheckAndApplyAsync(silent: false, owner: this);
+    }
+
     /// <summary>按站点 Id 取品牌图标资源，与 WebTranslateCatalog 的七个站点一一对应。</summary>
     private System.Windows.Media.ImageSource? TryGetSiteIcon(string siteId)
     {

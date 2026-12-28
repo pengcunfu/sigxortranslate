@@ -1,24 +1,27 @@
-using System.Reflection;
 using System.Windows;
+using SigXorTranslate.Services;
 
 namespace SigXorTranslate.Views;
 
-/// <summary>关于对话框：版本号与程序简介。</summary>
+/// <summary>关于对话框：版本号、程序简介与手动检查更新。</summary>
 public partial class AboutWindow : Window
 {
     public AboutWindow()
     {
         InitializeComponent();
-        VersionText.Text = $"版本 {ResolveVersion()}";
+        VersionText.Text = $"版本 {VersionInfo.Version}";
     }
 
-    private static string ResolveVersion()
+    private async void OnCheckUpdateClick(object sender, RoutedEventArgs e)
     {
-        Assembly assembly = Assembly.GetExecutingAssembly();
-        string? info = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
-        if (!string.IsNullOrWhiteSpace(info))
-            return info;
-        Version? version = assembly.GetName().Version;
-        return version is null ? "0.1.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+        CheckUpdateButton.IsEnabled = false;
+        try
+        {
+            await UpdateService.CheckAndApplyAsync(silent: false, owner: this);
+        }
+        finally
+        {
+            CheckUpdateButton.IsEnabled = true;
+        }
     }
 }

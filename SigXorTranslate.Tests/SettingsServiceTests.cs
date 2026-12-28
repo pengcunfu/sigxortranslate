@@ -54,13 +54,14 @@ public sealed class SettingsServiceTests
             var service = new SettingsService(path);
             service.UpdateHotkey("Ctrl+Alt+T");
             service.UpdateLastSite("baidu");
-            service.UpdateGeneral(minimizeToTray: false, autoStartWithWindows: true);
+            service.UpdateGeneral(minimizeToTray: false, autoStartWithWindows: true, autoCheckUpdates: false);
 
             var reloaded = new SettingsService(path);
             Assert.Equal("Ctrl+Alt+T", reloaded.Current.Hotkey);
             Assert.Equal("baidu", reloaded.Current.LastSiteId);
             Assert.False(reloaded.Current.MinimizeToTray);
             Assert.True(reloaded.Current.AutoStartWithWindows);
+            Assert.False(reloaded.Current.AutoCheckUpdates);
         }
         finally
         {

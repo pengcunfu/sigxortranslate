@@ -27,12 +27,18 @@
             <TextBlock Text="数据目录：文档\FNSoftware\SigXorTranslate" Style="{StaticResource PageHintStyle}" />
         </Border>
 
-        <Button Content="确定"
-                Style="{StaticResource PrimaryButton}"
-                MinWidth="72"
-                HorizontalAlignment="Right"
-                Margin="0,16,0,0"
-                IsDefault="True"
-                IsCancel="True" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="CheckUpdateButton"
+                    Content="检查更新"
+                    Style="{StaticResource SecondaryButton}"
+                    MinWidth="84"
+                    Click="OnCheckUpdateClick" />
+            <Button Content="确定"
+                    Style="{StaticResource PrimaryButton}"
+                    MinWidth="72"
+                    Margin="8,0,0,0"
+                    IsDefault="True"
+                    IsCancel="True" />
+        </StackPanel>
     </StackPanel>
 </Window>

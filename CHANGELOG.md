@@ -4,6 +4,15 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [0.2.0] - 2026-12-28
+
+### Added
+- 版本管理：统一从程序集文件版本读取当前版本（`VersionInfo`），关于 / 设置对话框共用
+- 自动检查更新：启动后延迟 5 秒静默读取 GitHub Releases 的 `latest.json`，有新版本时确认后下载并安装；设置里可关闭
+- 手动检查更新：关于对话框「检查更新」按钮、主窗口菜单「关于 → 检查更新…」、托盘菜单「检查更新」
+- 自研更新器：单文件 exe 下载并做 SHA256 校验，`--updater apply` 第二进程等待主进程退出后原地替换并重启，看门狗 30 秒未就绪自动回滚
+- GitHub Actions 发布流水线（`.github/workflows/release.yml`）：推送 `v*` 标签时校验版本、跑测试、发布单文件 exe、`.sha256` 与 `latest.json`
+
 ## [0.1.0] - 2026-12-28
 
 ### Added
@@ -14,3 +23,4 @@
 - 托盘图标与菜单（显示主窗口 / 翻译剪贴板 / 设置 / 退出）、关闭隐藏到托盘并保留页面、单实例唤醒、可选开机自启
 - 首次启动导入 DevEnv 的 data.json 快捷键与 Translator/config.json 上次站点
 - 数据目录为 文档\FNSoftware\SigXorTranslate（设置、WebView2 用户数据、crash.log）
+- 集成 NSIS 安装包构建（`make installer`）：每用户安装到 `%LOCALAPPDATA%\Programs\SigXorTranslate`，无需管理员权限，含开始菜单快捷方式、可选桌面快捷方式与卸载程序，卸载保留用户数据

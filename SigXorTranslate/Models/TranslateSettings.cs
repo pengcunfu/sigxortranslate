@@ -13,4 +13,7 @@ public sealed class TranslateSettings
     public bool MinimizeToTray { get; set; } = true;
 
     public bool AutoStartWithWindows { get; set; }
+
+    /// <summary>启动后自动检查更新。</summary>
+    public bool AutoCheckUpdates { get; set; } = true;
 }

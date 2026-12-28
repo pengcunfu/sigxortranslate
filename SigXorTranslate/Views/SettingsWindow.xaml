@@ -25,6 +25,10 @@
                   Content="开机自动启动（启动后最小化到托盘）"
                   Style="{StaticResource AppCheckBox}"
                   Margin="0,10,0,0"/>
+        <CheckBox x:Name="AutoCheckUpdatesBox"
+                  Content="启动时自动检查更新"
+                  Style="{StaticResource AppCheckBox}"
+                  Margin="0,10,0,0"/>
 
         <TextBlock x:Name="ErrorText"
                    Foreground="{StaticResource DangerBrush}"

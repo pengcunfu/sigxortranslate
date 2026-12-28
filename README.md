@@ -9,6 +9,7 @@ Windows 上的翻译助手：聚合常用网页翻译站（有道、搜狗、百
 - **热键可改**：设置对话框里可直接录制新的组合键，录制期间自动挂起旧热键；默认 `Alt+Space`。
 - **托盘常驻**：关闭窗口默认隐藏到托盘并保留页面，再次打开不重新加载；托盘菜单支持显示窗口、翻译剪贴板、设置、退出。
 - **可选开机自启**：写入当前用户 `Run` 键，启动后静默驻留托盘。
+- **自动更新**：启动后静默检查 GitHub Release 的 `latest.json`，有新版本时确认并下载（SHA256 校验）；内嵌更新器原地替换 exe 并重启，新版本 30 秒内未就绪会自动回滚。关于对话框、主窗口「关于 → 检查更新…」、托盘菜单可手动检查；设置里可关闭启动自动检查。
 - **深链接不丢**：页面内导航、右键菜单中文化、细滚动条注入等保持 DevEnv 原有体验。
 
 ## 目录
@@ -17,7 +18,8 @@ Windows 上的翻译助手：聚合常用网页翻译站（有道、搜狗、百
 |------|------|
 | `SigXorTranslate/` | WPF 宿主：主窗口、设置窗、托盘、单实例、全局热键、翻译站目录与自动填充脚本、WebView2 环境 |
 | `SigXorTranslate.Tests/` | xunit 单元测试（站点目录、填充脚本生成、热键解析与校验、设置读写与旧配置导入） |
-| `scripts/` | 版本校验、递增、发布、停止进程脚本 |
+| `scripts/` | 版本校验、递增、发布、NSIS 安装包构建、停止进程脚本 |
+| `installer/` | NSIS 安装脚本（每用户安装，无需管理员权限） |
 
 数据目录：`文档\FNSoftware\SigXorTranslate\`（`settings.json`、`WebView2\`、`crash.log`）。
 
@@ -31,9 +33,18 @@ make build        # Release 编译整个解决方案
 make test         # 单元测试
 make verify       # 校验 VERSION / csproj / CHANGELOG 一致
 make publish      # 单文件发布 -> publish/win-x64/
+make installer    # 构建 NSIS 安装包 -> publish/SigXorTranslate-<版本>-win-x64-setup.exe
 make bump-version # 递增补丁版本并同步 VERSION / csproj / CHANGELOG
+make release      # 校验版本后打 v<版本> 标签并推送，触发 GitHub Actions 发布
 make clean        # 清理构建产物
 ```
+
+## 发布与更新
+
+- 版本号三处一致：`VERSION`、`SigXorTranslate/SigXorTranslate.csproj`、`CHANGELOG.md`，由 `make verify` 校验。
+- 发版：`make bump-version`（或 `BUMP_ARGS="-Part minor"`）→ 提交 → `make release` 打 `v<版本>` 标签并推送。
+- `.github/workflows/release.yml` 在 tag 推送后跑测试、发布单文件 exe，并把 `SigXorTranslate-<版本>-win-x64.exe`、`.sha256`、`latest.json` 上传到 GitHub Release。
+- 客户端更新源：`https://github.com/pengcunfu/sigxortranslate/releases/latest/download/latest.json`（静态地址，不调用 GitHub API）；本地联调可用环境变量 `SIGXORTRANSLATE_UPDATE_MANIFEST` 覆盖清单地址。
 
 ## 系统要求
 

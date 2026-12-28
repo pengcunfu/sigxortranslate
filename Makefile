@@ -43,7 +43,7 @@ BUMP_ARGS ?=
 # ============================================================
 .DEFAULT_GOAL := help
 
-.PHONY: help build run test publish bump-version verify release clean stop-app
+.PHONY: help build run test publish installer bump-version verify release clean stop-app
 
 help:
 	@echo "SigXorTranslate - available commands"
@@ -53,6 +53,7 @@ help:
 	@echo "  make run          Run the WPF app (Debug)"
 	@echo "  make test         Run the xunit suite"
 	@echo "  make publish      Single-file publish -> $(PUBLISH_DIR)/"
+	@echo "  make installer    Build NSIS setup -> publish/$(APP_ID)-<ver>-$(RUNTIME)-setup.exe"
 	@echo "  make bump-version Bump version (VERSION + csproj + CHANGELOG)"
 	@echo "  make verify       Check VERSION / csproj / CHANGELOG agree"
 	@echo "  make release      verify, then tag v<VER> and push"
@@ -79,6 +80,9 @@ test:
 publish: stop-app
 	@$(PS) -NoProfile -ExecutionPolicy Bypass -File scripts/publish.ps1 -Configuration $(CONFIG) -Runtime $(RUNTIME) $(ARGS)
 	@echo "[ok] published -> $(PUBLISH_DIR)"
+
+installer:
+	@$(PS) -NoProfile -ExecutionPolicy Bypass -File scripts/build-installer.ps1 -Configuration $(CONFIG) -Runtime $(RUNTIME) $(ARGS)
 
 bump-version:
 	@$(PS) -NoProfile -ExecutionPolicy Bypass -File scripts/bump-version.ps1 $(BUMP_ARGS)

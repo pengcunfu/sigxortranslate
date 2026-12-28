@@ -29,6 +29,8 @@
             </MenuItem>
             <MenuItem Header="关于(_A)" ToolTip="版本与程序信息">
                 <MenuItem Header="关于 SigXorTranslate" Click="OnAboutClick" />
+                <Separator />
+                <MenuItem Header="检查更新…" Click="OnCheckUpdateClick" />
             </MenuItem>
         </Menu>
 

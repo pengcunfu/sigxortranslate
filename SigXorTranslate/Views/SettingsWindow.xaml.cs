@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Windows;
 using SigXorTranslate.Infrastructure;
 using SigXorTranslate.Services;
@@ -21,7 +20,8 @@ public partial class SettingsWindow : Window
         HotkeyBox.Hotkey = current.Hotkey;
         MinimizeToTrayBox.IsChecked = current.MinimizeToTray;
         AutoStartBox.IsChecked = current.AutoStartWithWindows;
-        VersionText.Text = $"SigXorTranslate {ResolveVersion()}";
+        AutoCheckUpdatesBox.IsChecked = current.AutoCheckUpdates;
+        VersionText.Text = $"SigXorTranslate {VersionInfo.Version}";
     }
 
     private void OnSaveClick(object sender, RoutedEventArgs e)
@@ -43,7 +43,7 @@ public partial class SettingsWindow : Window
 
         bool autoStart = AutoStartBox.IsChecked == true;
         _settings.UpdateHotkey(canonical);
-        _settings.UpdateGeneral(MinimizeToTrayBox.IsChecked == true, autoStart);
+        _settings.UpdateGeneral(MinimizeToTrayBox.IsChecked == true, autoStart, AutoCheckUpdatesBox.IsChecked == true);
         try { AutostartHelper.Set(autoStart); } catch { /* 注册表不可写时忽略 */ }
 
         DialogResult = true;
@@ -59,15 +59,5 @@ public partial class SettingsWindow : Window
     {
         ErrorText.Text = message;
         ErrorText.Visibility = Visibility.Visible;
-    }
-
-    private static string ResolveVersion()
-    {
-        Assembly assembly = Assembly.GetExecutingAssembly();
-        string? info = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
-        if (!string.IsNullOrWhiteSpace(info))
-            return info;
-        Version? version = assembly.GetName().Version;
-        return version is null ? "0.1.0" : $"{version.Major}.{version.Minor}.{version.Build}";
     }
 }
