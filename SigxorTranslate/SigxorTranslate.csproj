@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 界面全部是 WPF；WinForms 只用于托盘图标（NotifyIcon）与屏幕信息（Screen）。 -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SigxorTranslate</RootNamespace>
+    <AssemblyName>SigxorTranslate</AssemblyName>
+    <Version>0.2.3</Version>
+    <AssemblyVersion>0.2.3.0</AssemblyVersion>
+    <FileVersion>0.2.3.0</FileVersion>
+    <InformationalVersion>0.2.3</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>SigxorTranslate</Product>
+    <Company>燧岚</Company>
+    <Copyright>© 2026 pengcunfu (contact@fireneb.com). All rights reserved.</Copyright>
+    <Authors>燧岚</Authors>
+    <Description>Windows 上的翻译助手：聚合常用网页翻译站，按全局热键把剪贴板文本自动填入并翻译。</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/pengcunfu/sigxortranslate</RepositoryUrl>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WebView2 package also ships Wpf.dll which pulls WindowsBase 5.x; MSB3277 is the known version-merge warning. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WinForms 只为托盘与屏幕信息而开：去掉它的隐式 using，
+         Application / Clipboard / MessageBox 等同名类型不会和 WPF 撞车。 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\icon.ico" />
+    <!-- Apache-2.0 §4(d)：NOTICE 随包放在 exe 旁。 -->
+    <Content Include="..\NOTICE" Link="NOTICE" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>

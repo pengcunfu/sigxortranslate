@@ -16,11 +16,11 @@ on:
 
 env:
   DOTNET_VERSION: '10.0.x'
-  SOLUTION: 'SigXorTranslate.slnx'
-  CSPROJ: 'SigXorTranslate/SigXorTranslate.csproj'
-  TEST_PROJECT: 'SigXorTranslate.Tests/SigXorTranslate.Tests.csproj'
-  APP_ID: 'SigXorTranslate'
-  PRODUCT_NAME: 'SigXorTranslate'
+  SOLUTION: 'SigxorTranslate.slnx'
+  CSPROJ: 'SigxorTranslate/SigxorTranslate.csproj'
+  TEST_PROJECT: 'SigxorTranslate.Tests/SigxorTranslate.Tests.csproj'
+  APP_ID: 'SigxorTranslate'
+  PRODUCT_NAME: 'SigxorTranslate'
   RUNTIME: 'win-x64'
 
 permissions:

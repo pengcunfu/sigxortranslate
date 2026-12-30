@@ -1,5 +1,5 @@
 # ============================================================
-#  SigXorTranslate - build / release entry point
+#  SigxorTranslate - build / release entry point
 #  Run `make` (or `make help`) for the target list.
 #
 #  KEEP THIS FILE PURE ASCII. GNU Make on Windows transcodes
@@ -26,8 +26,8 @@ endif
 # ============================================================
 #  CONFIG
 # ============================================================
-APP_ID      := SigXorTranslate
-CSPROJ      := SigXorTranslate/SigXorTranslate.csproj
+APP_ID      := SigxorTranslate
+CSPROJ      := SigxorTranslate/SigxorTranslate.csproj
 RUNTIME     := win-x64
 
 PUBLISH_DIR := publish/$(RUNTIME)
@@ -46,7 +46,7 @@ BUMP_ARGS ?=
 .PHONY: help build run test publish installer bump-version verify release clean stop-app
 
 help:
-	@echo "SigXorTranslate - available commands"
+	@echo "SigxorTranslate - available commands"
 	@echo "$(if $(VER),  current version: $(VER),[warn] VERSION file missing)"
 	@echo ""
 	@echo "  make build        Build the solution ($(CONFIG))"
@@ -68,14 +68,14 @@ stop-app:
 	@$(PS) -NoProfile -ExecutionPolicy Bypass -File scripts/stop-app.ps1 $(if $(STOP_CONFIG),-Configuration $(STOP_CONFIG))
 
 build: stop-app
-	@dotnet build SigXorTranslate.slnx -c $(CONFIG) --nologo
+	@dotnet build SigxorTranslate.slnx -c $(CONFIG) --nologo
 
 run: STOP_CONFIG=Debug
 run: stop-app
 	@dotnet run --project $(CSPROJ) -c Debug -- $(ARGS)
 
 test:
-	@dotnet test SigXorTranslate.Tests/SigXorTranslate.Tests.csproj -c $(CONFIG) --nologo
+	@dotnet test SigxorTranslate.Tests/SigxorTranslate.Tests.csproj -c $(CONFIG) --nologo
 
 publish: stop-app
 	@$(PS) -NoProfile -ExecutionPolicy Bypass -File scripts/publish.ps1 -Configuration $(CONFIG) -Runtime $(RUNTIME) $(ARGS)
@@ -100,6 +100,6 @@ release: verify
 	@echo "[ok] pushed v$(VER)"
 
 clean:
-	@rm -rf SigXorTranslate/bin SigXorTranslate/obj SigXorTranslate.Tests/bin SigXorTranslate.Tests/obj \
+	@rm -rf SigxorTranslate/bin SigxorTranslate/obj SigxorTranslate.Tests/bin SigxorTranslate.Tests/obj \
 		bin obj "$(PUBLISH_DIR)" publish
 	@echo "[ok] cleaned build output"
